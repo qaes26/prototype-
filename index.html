@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory | النسخة الاحترافية</title>
+    <!-- خطوط عربية فاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Reem+Kufi:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2c1810; /* بني غامق جداً */
+            --gold: #d4af37;    /* ذهبي لامع */
+            --paper: #f4e4bc;   /* لون ورق عتيق */
+            --red: #8a1c1c;     /* أحمر قاني للختم */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Amiri', serif;
+            background-color: #1a1a1a;
+            color: var(--paper);
+            overflow-x: hidden;
+        }
+
+        /* --- خلفية متحركة للصفحة الرئيسية --- */
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #2c1810 0%, #000 100%);
+            z-index: -1;
+        }
+        .bg-dust {
+            position: absolute; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.3;
+        }
+
+        /* --- الهيدر الفخم --- */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--gold);
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 3.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            letter-spacing: 2px;
+        }
+
+        /* --- القسم الرئيسي --- */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .input-group {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .name-input {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--gold);
+            color: var(--paper);
+            font-size: 1.5rem;
+            padding: 10px;
+            text-align: center;
+            font-family: 'Amiri', serif;
+            width: 300px;
+            outline: none;
+        }
+        
+        .name-input::placeholder { color: rgba(244, 228, 188, 0.5); }
+
+        .cta-btn {
+            background: linear-gradient(135deg, var(--gold), #8a6e1c);
+            color: #000;
+            padding: 15px 50px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .cta-btn::after {
+            content: ''; position: absolute; top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine { 0% { left: -50%; } 100% { left: 150%; } }
+
+        /* --- قائمة الخدمات --- */
+        .services {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--gold);
+            transform: translateY(-10px);
+        }
+
+        .price {
+            font-size: 2rem;
+            color: var(--gold);
+            font-family: 'Reem Kufi';
+            margin: 15px 0;
+        }
+
+        /* =========================================
+           نظام العرض (Demo Modal)
+        ========================================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .phone-mockup {
+            width: 360px; height: 700px;
+            background: #fff;
+            border-radius: 40px;
+            border: 10px solid #111;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.2);
+        }
+
+        /* --- داخل شاشة الهاتف --- */
+        .screen {
+            width: 100%; height: 100%;
+            background: url("https://www.transparenttextures.com/patterns/cream-paper.png"), #fdf5e6;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* 1. شاشة المغلف */
+        .envelope-wrapper {
+            width: 100%; height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1000px;
+            transition: opacity 1s;
+        }
+
+        .envelope-3d {
+            width: 280px; height: 180px;
+            background: #5d4037;
+            position: relative;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.5s;
+        }
+        
+        /* الغطاء الخلفي */
+        .envelope-3d::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #4e342e; z-index: 1;
+        }
+
+        /* الورقة بالداخل */
+        .letter-preview {
+            position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+            background: #fff;
+            z-index: 2;
+            transition: transform 1s ease-in-out;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Amiri'; color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* المثلثات (الغطاء) */
+        .flap {
+            position: absolute; width: 0; height: 0; z-index: 3;
+        }
+        .flap.left { border-left: 140px solid #6d4c41; border-top: 90px solid transparent; border-bottom: 90px solid transparent; top: 0; left: 0; }
+        .flap.right { border-right: 140px solid #6d4c41; border-top: 90px solid transparent; border-bottom: 90px solid transparent; top: 0; right: 0; }
+        .flap.bottom { border-bottom: 100px solid #795548; border-left: 140px solid transparent; border-right: 140px solid transparent; bottom: 0; left: 0; }
+        
+        .flap.top {
+            border-top: 110px solid #8d6e63;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            top: 0; left: 0;
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 4;
+        }
+
+        .wax-seal {
+            position: absolute; top: 90px; left: 50%; transform: translate(-50%, -50%);
+            width: 50px; height: 50px; background: var(--red);
+            border-radius: 50%; z-index: 5;
+            box-shadow: 2px 4px 6px rgba(0,0,0,0.3);
+            display: flex; justify-content: center; align-items: center;
+            color: #daa520; font-size: 1.5rem; font-family: serif; border: 2px dashed #daa520;
+            transition: opacity 0.3s;
+        }
+
+        /* حركة الفتح */
+        .envelope-3d.open .flap.top { transform: rotateX(180deg); z-index: 1; }
+        .envelope-3d.open .wax-seal { opacity: 0; }
+        .envelope-3d.open .letter-preview { transform: translateY(-150px); z-index: 6; }
+
+        .recipient-name {
+            position: absolute; bottom: 20px; width: 100%; text-align: center;
+            color: #f4e4bc; font-size: 1.2rem; z-index: 5;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        /* 2. شاشة المحتوى */
+        .content-screen {
+            display: none; width: 100%; height: 100%;
+            padding: 20px; text-align: center; overflow-y: auto;
+        }
+
+        /* أسطوانة الموسيقى */
+        .vinyl-container {
+            width: 120px; height: 120px; margin: 20px auto;
+            background: #111; border-radius: 50%;
+            border: 3px solid var(--gold);
+            display: flex; justify-content: center; align-items: center;
+            animation: spin 5s linear infinite;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .vinyl-label { width: 40px; height: 40px; background: var(--red); border-radius: 50%; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* سلايدر الصور */
+        .photo-slider {
+            width: 100%; height: 200px;
+            background: #fff; padding: 5px;
+            transform: rotate(-2deg);
+            box-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .slide-img { width: 100%; height: 100%; object-fit: cover; }
+
+        .message-text {
+            font-size: 1.1rem; line-height: 1.8; color: #3e2723;
+            text-align: right; margin-top: 10px;
+        }
+
+        /* قلوب متطايرة */
+        .hearts-container { position: absolute; width: 100%; height: 100%; pointer-events: none; }
+        .heart {
+            position: absolute; bottom: -20px;
+            color: var(--red); animation: floatUp 4s linear infinite; opacity: 0;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-700px) scale(1.5); opacity: 0; }
+        }
+
+        /* زر الإغلاق */
+        .close-btn {
+            position: absolute; top: 20px; right: 20px;
+            color: white; font-size: 2rem; cursor: pointer;
+            z-index: 1000;
+        }
+        
+        /* التوقيع */
+        footer { margin-top: 50px; text-align: center; color: rgba(255,255,255,0.3); padding-bottom: 20px;}
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation"></div>
+    <div class="bg-dust"></div>
+
+    <header>
+        <h1>Memory</h1>
+        <p style="color: var(--gold); opacity: 0.8;">الذكريات.. كما يجب أن تكون</p>
+    </header>
+
+    <section class="hero">
+        <h2>جرب السحر بنفسك الآن</h2>
+        <p style="max-width: 600px; margin: 10px 0; color: #aaa;">اكتب اسمك أو اسم شخص عزيز عليك في الأسفل، واضغط الزر لترى كيف ستصلهم الهدية.</p>
+        
+        <div class="input-group">
+            <input type="text" id="userName" class="name-input" placeholder="اكتب الاسم هنا (مثلاً: سارة)">
+        </div>
+
+        <button class="cta-btn" onclick="startDemo()">
+            <i class="fas fa-play-circle"></i> مشاهدة النموذج الحي
+        </button>
+    </section>
+
+    <div class="services">
+        <div class="service-card">
+            <i class="fas fa-store fa-2x" style="color:var(--gold)"></i>
+            <h3>بزنس كارد ذكي</h3>
+            <div class="price">10 JD</div>
+            <p style="font-size: 0.9rem; color: #ccc">لمحلك أو مشروعك مع لوكيشن وصور</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-heart fa-2x" style="color:var(--red)"></i>
+            <h3>ذكرى رومانسية</h3>
+            <div class="price">5 JD</div>
+            <p style="font-size: 0.9rem; color: #ccc">صور، موسيقى، ورسائل تخلد الحب</p>
+        </div>
+        <div class="service-card">
+            <i class="fas fa-gift fa-2x" style="color:var(--gold)"></i>
+            <h3>معايدة سريعة</h3>
+            <div class="price">3 JD</div>
+            <p style="font-size: 0.9rem; color: #ccc">قوالب جاهزة لأعياد الميلاد</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026</p>
+        <p style="font-family: 'Amiri'; color: var(--gold); margin-top: 5px;">من إعداد قيس جازي</p>
+    </footer>
+
+    <!-- =========================================
+         MODAL DEMO
+    ========================================= -->
+    <div class="modal-overlay" id="demoModal">
+        <div class="close-btn" onclick="closeDemo()">&times;</div>
+        
+        <div class="phone-mockup">
+            <div class="screen">
+                
+                <!-- شاشة 1: المغلف -->
+                <div class="envelope-wrapper" id="envelopeScreen">
+                    <div class="envelope-3d" id="envelope" onclick="openEnvelope()">
+                        <div class="letter-preview">
+                            <i class="fas fa-envelope-open-text" style="font-size: 2rem; color: #5d4037"></i>
+                        </div>
+                        <div class="flap top"></div>
+                        <div class="flap right"></div>
+                        <div class="flap bottom"></div>
+                        <div class="flap left"></div>
+                        <div class="wax-seal">M</div>
+                        <div class="recipient-name" id="envelopeName">إلى: ...</div>
+                    </div>
+                    <p style="position: absolute; bottom: 100px; color: #795548; font-size: 0.9rem; animation: pulse 1.5s infinite;">اضغط لفتح الرسالة</p>
+                </div>
+
+                <!-- شاشة 2: المحتوى -->
+                <div class="content-screen" id="contentScreen">
+                    <div class="hearts-container" id="heartsBg"></div>
+                    
+                    <h2 style="font-family: 'Reem Kufi'; color: var(--red); margin-top: 10px;">ذكرى سعيدة ❤️</h2>
+                    
+                    <div class="vinyl-container">
+                        <div class="vinyl-label"></div>
+                    </div>
+                    
+                    <div class="photo-slider">
+                        <img src="https://images.unsplash.com/photo-1516961642265-531546e84af2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="slide-img" id="sliderImg">
+                    </div>
+
+                    <div class="message-text" id="typingText"></div>
+                    
+                    <button style="margin-top: 20px; padding: 10px 20px; background: var(--gold); border: none; border-radius: 20px; font-weight: bold; cursor: pointer;" onclick="window.open('https://wa.me/962776814296', '_blank')">
+                        <i class="fab fa-whatsapp"></i> اطلب تصميمك الآن
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // الصور للتغيير التلقائي
+        const images = [
+            "https://images.unsplash.com/photo-1516961642265-531546e84af2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", // قهوة وكتاب
+            "https://images.unsplash.com/photo-1474552226712-ac0f0961a954?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", // زهور
+            "https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80"  // أصدقاء
+        ];
+        
+        let imgIndex = 0;
+        let sliderInterval;
+
+        function startDemo() {
+            const name = document.getElementById('userName').value || "عزيزي";
+            document.getElementById('envelopeName').innerText = "إلى: " + name;
+            
+            document.getElementById('demoModal').style.display = 'flex';
+        }
+
+        function closeDemo() {
+            document.getElementById('demoModal').style.display = 'none';
+            resetDemo();
+        }
+
+        function openEnvelope() {
+            const env = document.getElementById('envelope');
+            env.classList.add('open');
+            
+            // محاكاة إخراج الرسالة
+            setTimeout(() => {
+                document.getElementById('envelopeScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('envelopeScreen').style.display = 'none';
+                    document.getElementById('contentScreen').style.display = 'block';
+                    
+                    // تشغيل التأثيرات
+                    startHearts();
+                    startSlider();
+                    typeWriter();
+                }, 800);
+            }, 1000);
+        }
+
+        function startHearts() {
+            const container = document.getElementById('heartsBg');
+            for(let i=0; i<15; i++) {
+                let heart = document.createElement('i');
+                heart.className = 'fas fa-heart heart';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        function startSlider() {
+            sliderInterval = setInterval(() => {
+                imgIndex = (imgIndex + 1) % images.length;
+                document.getElementById('sliderImg').src = images[imgIndex];
+            }, 3000);
+        }
+
+        const msg = "هذه مجرد عينة بسيطة لما يمكننا فعله. تخيل أن تكون هذه صورك أنت، وأغنيتك المفضلة، ورسالتك الخاصة.. نحن نحول المشاعر إلى كود يبقى للأبد.";
+        let charI = 0;
+        
+        function typeWriter() {
+            const el = document.getElementById('typingText');
+            if(charI < msg.length) {
+                el.innerHTML += msg.charAt(charI);
+                charI++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        function resetDemo() {
+            document.getElementById('envelope').classList.remove('open');
+            document.getElementById('envelopeScreen').style.display = 'flex';
+            document.getElementById('envelopeScreen').style.opacity = '1';
+            document.getElementById('contentScreen').style.display = 'none';
+            document.getElementById('typingText').innerHTML = '';
+            document.getElementById('heartsBg').innerHTML = '';
+            clearInterval(sliderInterval);
+            charI = 0;
+        }
+    </script>
+</body>
+</html>
+
